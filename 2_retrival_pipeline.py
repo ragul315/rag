@@ -28,10 +28,10 @@ embedding_model = HuggingFaceEmbeddings(
     ),
 
     # IMPORTANT:
-    # This forces model to use GPU (CUDA)
-    # If CUDA is not working, change to "cpu"
+    # Installed torch is CPU-only, so use "cpu".
+    # For GPU, install a CUDA build of torch and change to "cuda"
     model_kwargs={
-        "device": "cuda"
+        "device": "cpu"
     }
 )
 
@@ -60,7 +60,7 @@ db = Chroma(
 # =========================================================
 
 query = (
-    "when the first operational Dragon spacecraft was launched"
+    "who Acquired youtube"
 )
 
 
@@ -80,11 +80,11 @@ retriever = db.as_retriever(
     search_kwargs={
 
         # Number of top results to return
-        "k": 5,
+        "k": 10,
 
         # Minimum similarity score required
         # (higher = stricter matching)
-        "score_threshold": 0.3
+        "score_threshold": 0.5
     }
 )
 

@@ -28,10 +28,10 @@ embedding_model = HuggingFaceEmbeddings(
     ),
 
     # IMPORTANT:
-    # This forces model to use GPU (CUDA)
-    # If CUDA is not working, change to "cpu"
+    # Installed torch is CPU-only, so use "cpu".
+    # For GPU, install a CUDA build of torch and change to "cuda"
     model_kwargs={
-        "device": "cuda"
+        "device": "cpu"
     }
 )
 
@@ -143,7 +143,7 @@ CONTEXT:
 
 
 # Using your local model (NO API KEY REQUIRED)
-model = ChatOllama(model="qwen2.5-coder:7b")
+model = ChatOllama(model="gemma4")
 
 
 # =========================================================

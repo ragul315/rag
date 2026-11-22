@@ -35,7 +35,9 @@ def load_documents(doc_path="docs"):
     loader = DirectoryLoader(
         path=doc_path,
         glob="*.txt",
-        loader_cls=TextLoader
+        loader_cls=TextLoader,
+        # Files are UTF-8; Windows defaults to cp1252 and fails on some bytes
+        loader_kwargs={"encoding": "utf-8"}
     )
 
     # Read documents
@@ -135,9 +137,9 @@ def create_vector_store(
             "all-MiniLM-L6-v2"
         ),
 
-        # FIX CUDA warning
+        # Installed torch is CPU-only, so use "cpu"
         model_kwargs={
-            "device": "cuda"
+            "device": "cpu"
         }
     )
 
@@ -174,7 +176,7 @@ def main():
     # STEP 2
     chunks = split_documents(documents)
 
-    # STEP 3
+    # # STEP 3
     vectorstore = create_vector_store(chunks)
 
     print("\nRAG pipeline completed successfully!")
